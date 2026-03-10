@@ -15,7 +15,8 @@ def ask_llm_for_price(category: str, brand: str, model: str, year: str, conditio
     try:
         from huggingface_hub import InferenceClient
         # Initialize client with provided key
-        client = InferenceClient(api_key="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")
+        hf_token = os.environ.get("HF_API_KEY", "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")
+        client = InferenceClient(api_key=hf_token)
         
         prompt = (
             f"Tu es un expert en évaluation de prix au Maroc.\n"
